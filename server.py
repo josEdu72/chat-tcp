@@ -12,11 +12,29 @@ print(f"Servidor aguardando conexão em {HOST}:{PORTA}")
 conexao,endereco=servidor.accept()
 
 print (f"Cliente conectado:{endereco}")
+print ("Digite /sair para encerrar a conversa.")
 
-dados = conexao.recv(1024)
-mensagem = dados.decode("utf-8")
+while True:
+    dados = conexao.recv(1024)
 
-print(f"Mensagem recebida:{mensagem}")
+    if not dados:
+        print ("O cliente encerrou a conexão")
+        break
+
+    mensagem = dados.decode("utf-8")
+    print (f"Cliente:{mensagem}")
+    if mensagem.lower()=="/sair":
+        print ("Conversa encerrada pelo cliente.")
+        break
+    resposta = input ("Servidor: ")
+    conexao.sendall(resposta.encode("utf-8"))
+    if resposta.lower() == "/sair":
+        print ("Conversa encerrada pelo servidor.")
+        break
+ 
+
 
 conexao.close()
 servidor.close()
+
+print ("Servidor encerrado.")
